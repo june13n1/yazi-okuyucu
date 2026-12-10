@@ -185,18 +185,18 @@ class TurkishVerbalizer(
         )
 
         private val ABBREVIATION_REPLACEMENTS = listOf(
-            Regex("""\bT\.C\.""") to "Türkiye Cumhuriyeti",
-            Regex("""\bs\.K\.""") to "sayılı Kanun",
-            Regex("""\bİİK\b""") to "İcra ve İflas Kanunu",
-            Regex("""\bHMK\b""") to "Hukuk Muhakemeleri Kanunu",
-            Regex("""\bKTK\b""") to "Karayolları Trafik Kanunu",
-            Regex("""\bSGK\b""") to "Sosyal Güvenlik Kurumu",
-            Regex("""\bMd\.\s*""", RegexOption.IGNORE_CASE) to "madde ",
-            Regex("""\bm\.\s*(?=\d)""") to "madde ",
-            Regex("""\bNo[.:]\s*""", RegexOption.IGNORE_CASE) to "numara ",
-            Regex("""\bAv\.\s*""") to "Avukat ",
-            Regex("""\bDr\.\s*""") to "Doktor ",
-            Regex("""(?<=[\s(])TL\b""") to "lira",
+            Regex("""(?<![\p{L}])T\.C\.""") to "Türkiye Cumhuriyeti",
+            Regex("""(?<![\p{L}])s\.K\.""") to "sayılı Kanun",
+            Regex("""(?<![\p{L}])İİK(?![\p{L}])""") to "İcra ve İflas Kanunu",
+            Regex("""(?<![\p{L}])HMK(?![\p{L}])""") to "Hukuk Muhakemeleri Kanunu",
+            Regex("""(?<![\p{L}])KTK(?![\p{L}])""") to "Karayolları Trafik Kanunu",
+            Regex("""(?<![\p{L}])SGK(?![\p{L}])""") to "Sosyal Güvenlik Kurumu",
+            Regex("""(?<![\p{L}])Md\.\s*""", RegexOption.IGNORE_CASE) to "madde ",
+            Regex("""(?<![\p{L}])m\.\s*(?=\d)""") to "madde ",
+            Regex("""(?<![\p{L}])No[.:]\s*""", RegexOption.IGNORE_CASE) to "numara ",
+            Regex("""(?<![\p{L}])Av\.\s*""") to "Avukat ",
+            Regex("""(?<![\p{L}])Dr\.\s*""") to "Doktor ",
+            Regex("""(?<=[\s(])TL(?![\p{L}])""") to "lira",
             Regex("""₺""") to "lira",
         )
     }

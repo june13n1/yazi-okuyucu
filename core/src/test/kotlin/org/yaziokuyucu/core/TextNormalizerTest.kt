@@ -46,4 +46,12 @@ class TextNormalizerTest {
         assertEquals("ÖDEME", TextNormalizer.normalize("ODEME"))
         assertEquals("Ödeme", TextNormalizer.normalize("Odeme"))
     }
+
+    @Test
+    fun neverSplitsOrCorruptsTurkishWordsContainingDiacritics() {
+        val turkishProse = "Görünce düşündü, olduğundan çok daha büyük bir değişiklik vardı. " +
+            "Yaşlı insanlar çocukların geleceği için birçok kitap okuyor, şöyle söylüyordu: " +
+            "Sınav bitti, yaşam devam ediyor."
+        assertEquals(turkishProse, TextNormalizer.normalize(turkishProse))
+    }
 }

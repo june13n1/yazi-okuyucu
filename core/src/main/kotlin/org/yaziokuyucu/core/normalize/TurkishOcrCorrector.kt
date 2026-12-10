@@ -11,7 +11,8 @@ import java.text.Normalizer
  *    case numbers, or ambiguous word pairs).
  */
 object TurkishOcrCorrector {
-    private val WORD_REGEX = Regex("""\b[\p{L}]+\b""")
+    // True Unicode letter boundaries (ASCII \b splits Turkish words at ç, ğ, ı, İ, ö, ş, ü!).
+    private val WORD_REGEX = Regex("""(?<![\p{L}])[\p{L}]+(?![\p{L}])""")
 
     /**
      * Unambiguous lowercase ASCII-folded word -> correct Turkish lowercase word.

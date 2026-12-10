@@ -62,5 +62,9 @@ class TurkishVerbalizerTest {
             "Türkiye Cumhuriyeti Dosya numara iki sıfır iki altı bölü bir sekiz üç dört iki Esas, tutar on sekiz bin dört yüz elli lira, tarih yirmi iki Aralık iki bin yirmi altı.",
             spoken,
         )
+
+        // Ensure abbreviations never match inside Turkish words containing diacritics
+        val prose = "Görünce düşündü. Sınav bitti, piyano çaldı, çalışım 2 saat sürdü."
+        assertEquals(prose, verbalizer.prepareForSpeech(prose))
     }
 }
