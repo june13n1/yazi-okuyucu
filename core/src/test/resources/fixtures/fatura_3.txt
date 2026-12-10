@@ -1,0 +1,9 @@
+ASKİ SU VE KANALİZASYON İDARESİ
+SU FATURASI
+
+Abone Adı: [Ad Soyad]
+Abone No: 77112233
+Sayaç No: 554433
+Tüketim Bedeli: 18 m3
+Ödenecek Tutar: 362,50 TL
+Son Ödeme Tarihi: 01.02.2027

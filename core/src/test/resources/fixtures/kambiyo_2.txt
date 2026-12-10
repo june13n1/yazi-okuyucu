@@ -1,0 +1,12 @@
+T.C.
+KONYA 2. İCRA MÜDÜRLÜĞÜ
+2026/7781 Esas
+Örnek 10 - Kambiyo Senedine Dayalı Ödeme Emri
+
+Alacaklı: [Alacaklı Ticaret A.Ş.]
+Borçlu: [Ad Soyad]
+Senet Türü: Çek
+Takip Tutarı: 14.200,00 TL
+
+Borçlunun imzaya itirazı 5 (beş) gün içinde icra mahkemesine dilekçe ile
+yapılır.

@@ -1,0 +1,12 @@
+T.C.
+İSTANBUL ANADOLU 12. İCRA MÜDÜRLÜĞÜ
+2026/9421 E.
+
+ÖDEME EMRİ (Örnek 7)
+Alacaklı: [Alacaklı Ad Soyad]
+Borçlu: [Ad Soyad]
+Takip Tutarı: 9.900 TL
+
+Yukarıda yazılı borcu işbu ödeme emrinin tebliğinden itibaren 7 gün içinde
+icra müdürlüğü veznesine yatırmanız, borcunuz yoksa aynı sürede itiraz etmeniz
+gerekmektedir.

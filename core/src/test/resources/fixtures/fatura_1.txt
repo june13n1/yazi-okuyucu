@@ -1,0 +1,11 @@
+BAŞKENT ELEKTRİK PERAKENDE SATIŞ A.Ş.
+ELEKTRİK FATURASI
+
+Abone Adı: [Ad Soyad]
+Sözleşme Hesap No: 4000123456
+Tüketim: 245 kWh
+İlk Endeks: 10200 - Son Endeks: 10445
+KDV Dahil Ödenecek Tutar: 1.284,60 ₺
+Son Ödeme Tarihi: 22.12.2026
+
+Detaylı bilgi için www.baskentedas-ornek.com.tr adresini ziyaret edebilirsiniz.
