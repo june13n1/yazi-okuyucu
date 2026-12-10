@@ -26,9 +26,10 @@ Gereksinimler: JDK 17+, Android SDK (API 37.2), Android Studio.
 ./gradlew :core:test
 ```
 
-## Mimari Kararlar
+## Mimari Kararlar ve Tasarım Notları
 
-Tasarım ve gizlilik kararları için [docs/KARARLAR.md](docs/KARARLAR.md) dosyasına bakın.
+- Tasarım ve gizlilik kararları için [docs/KARARLAR.md](docs/KARARLAR.md) dosyasına bakın.
+- İleride eklenecek cihaz-üstü üretken yapay zekâ katmanı (Gemini Nano / Gemma 4 E2B) tasarım notu için [docs/AI_ENTEGRASYON_TASARIM_NOTU.md](docs/AI_ENTEGRASYON_TASARIM_NOTU.md) dosyasına bakın.
 
 ---
 
