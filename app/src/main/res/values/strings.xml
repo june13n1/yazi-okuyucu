@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yazı Okuyucu</string>
+    <string name="action_read">Oku</string>
+    <string name="action_help">Yardım</string>
+    <string name="cd_action_read">Resmi yazının fotoğrafını çek ve oku</string>
+    <string name="cd_action_help">Uygulama hakkında yardım al</string>
+    <string name="home_subtitle">Kâğıt resmi yazının fotoğrafını çekin. Yazıyı Türkçe sesli okur ve sade dille anlatır.</string>
+    <string name="privacy_offline_note">İnternete bağlanmaz. Her şey bu telefonun içinde yapılır.</string>
+    <string name="disclaimer_not_advice">Bu bir açıklamadır; avukat, doktor ya da kurum görüşü değildir.</string>
+</resources>
