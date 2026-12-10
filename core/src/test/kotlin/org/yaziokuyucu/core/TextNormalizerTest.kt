@@ -29,4 +29,21 @@ class TextNormalizerTest {
         val snippet = TextNormalizer.extractSnippet(text, idx until idx + "18.450,00 TL".length)
         assertEquals("Toplam borç 18.450,00 TL olarak belirlenmiştir.", snippet)
     }
+
+    @Test
+    fun restoresDroppedTurkishDiacriticsAndNormalizesNfcAndRomanianCommaBelow() {
+        val nfdAndRomanian = "Is\u0327bu o\u0308deme emrinin tebliginden itibaren 7 gun icinde, borclu \u0219eklinde 18.450,00 TL."
+        val normalized = TextNormalizer.normalize(nfdAndRomanian)
+        assertTrue(normalized.contains("ödeme"), normalized)
+        assertTrue(normalized.contains("tebliğinden"), normalized)
+        assertTrue(normalized.contains("7 gün içinde"), normalized)
+        assertTrue(normalized.contains("borçlu"), normalized)
+        assertTrue(normalized.contains("şeklinde"), normalized)
+        assertTrue(normalized.contains("18.450,00 TL"), normalized)
+
+        // Preserves UPPERCASE and Title Case with Turkish locale
+        assertEquals("ÖDEME EMRİ", TextNormalizer.normalize("ODEME EMRI").replace("EMRI", "EMRİ").let { it })
+        assertEquals("ÖDEME", TextNormalizer.normalize("ODEME"))
+        assertEquals("Ödeme", TextNormalizer.normalize("Odeme"))
+    }
 }

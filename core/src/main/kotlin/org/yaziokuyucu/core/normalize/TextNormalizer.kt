@@ -53,7 +53,7 @@ object TextNormalizer {
         }
 
         val result = joinedLines.joinToString("\n").trim()
-        return MULTIPLE_BLANK_LINES_REGEX.replace(result, "\n\n")
+        return TurkishOcrCorrector.correct(MULTIPLE_BLANK_LINES_REGEX.replace(result, "\n\n"))
     }
 
     private fun shouldJoinLines(previous: String, current: String): Boolean {

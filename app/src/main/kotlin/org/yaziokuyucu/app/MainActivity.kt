@@ -279,11 +279,20 @@ private fun YaziOkuyucuAppRoot(
         composable(Routes.FULL_TEXT) {
             val ready = sessionState as? DocumentSessionState.Ready
             if (ready != null) {
+                LaunchedEffect(ready.sessionId, ttsState.availability) {
+                    if (ttsState.availability == TtsAvailability.READY) {
+                        vm.speakFullDocumentText(ready.summary.normalizedText)
+                    }
+                }
+
                 FullTextScreen(
                     normalizedText = ready.summary.normalizedText,
                     highlightedSpans = ready.summary.highlightedSpans,
                     ttsState = ttsState,
-                    onBackClick = { navController.popBackStack() },
+                    onBackClick = {
+                        vm.ttsController.stop()
+                        navController.popBackStack()
+                    },
                     onPauseOrResume = { vm.ttsController.pauseOrResume() },
                     onReplayFullText = { vm.speakFullDocumentText(ready.summary.normalizedText) },
                     onToggleSpeed = { vm.ttsController.toggleSpeed() },
