@@ -2,12 +2,18 @@ package org.yaziokuyucu.app.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import org.yaziokuyucu.app.R
 
-// Atkinson Hyperlegible Next font files will be embedded under res/font in Stage 3.
-val YaziOkuyucuFontFamily: FontFamily = FontFamily.SansSerif
+val YaziOkuyucuFontFamily: FontFamily = FontFamily(
+    Font(resId = R.font.atkinson_hyperlegible_next_regular, weight = FontWeight.Normal),
+    Font(resId = R.font.atkinson_hyperlegible_next_bold, weight = FontWeight.Bold),
+    Font(resId = R.font.atkinson_hyperlegible_next_italic, weight = FontWeight.Normal, style = FontStyle.Italic),
+)
 
 val YaziOkuyucuTypography = Typography(
     headlineLarge = TextStyle(

@@ -1,11 +1,173 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Yazı Okuyucu</string>
+
+    <!-- Home / Start Screen -->
     <string name="action_read">Oku</string>
     <string name="action_help">Yardım</string>
+    <string name="action_back">Geri</string>
+    <string name="action_new_document">Yeni belge</string>
+    <string name="action_retry">Tekrar dene</string>
     <string name="cd_action_read">Resmi yazının fotoğrafını çek ve oku</string>
-    <string name="cd_action_help">Uygulama hakkında yardım al</string>
+    <string name="cd_action_help">Uygulama hakkında yardım ekranını aç</string>
+    <string name="cd_action_back">Önceki ekrana dön</string>
+    <string name="cd_action_new_document">Yeni bir belge taramak için başlangıca dön</string>
     <string name="home_subtitle">Kâğıt resmi yazının fotoğrafını çekin. Yazıyı Türkçe sesli okur ve sade dille anlatır.</string>
+    <string name="home_auto_capture_hint">Belge net olunca kendisi de çeker.</string>
     <string name="privacy_offline_note">İnternete bağlanmaz. Her şey bu telefonun içinde yapılır.</string>
     <string name="disclaimer_not_advice">Bu bir açıklamadır; avukat, doktor ya da kurum görüşü değildir.</string>
+
+    <!-- Help Screen -->
+    <string name="help_title">Yardım</string>
+    <string name="help_how_title">NASIL KULLANILIR?</string>
+    <string name="help_how_body">1. Sarı Oku düğmesine basın.\n2. Kâğıt yazıyı kameranın çerçevesine alın; netleşince fotoğraf çekilir.\n3. Uygulama yazıyı sesli okur ve önemli kısımları kartlar halinde gösterir.</string>
+    <string name="help_privacy_title">GİZLİLİK</string>
+    <string name="help_privacy_body">Bu uygulama internete bağlanmaz. Belge fotoğrafı ve okunan yazı sunuculara gönderilmez, geçmişte saklanmaz. Yeni belgeye geçildiğinde ya da uygulama yeniden açıldığında geçici fotoğraf silinir.</string>
+    <string name="help_limits_title">SINIRLAR</string>
+    <string name="help_limits_body">Bu uygulama yalnızca belgede yazanları sade dille aktarır. Avukat, doktor ya da resmi kurum görüşü değildir. Kesin bilgi için ilgili kuruma danışın.</string>
+
+    <!-- Reading / Processing Screen -->
+    <string name="reading_title">Yazı okunuyor…</string>
+    <string name="reading_step_image">Fotoğraf düzeltildi</string>
+    <string name="reading_step_ocr">Yazı çıkarıldı</string>
+    <string name="reading_step_extract">Önemli bilgiler aranıyor</string>
+    <string name="reading_step_done_prefix">Tamamlandı:</string>
+    <string name="reading_step_active_prefix">Devam ediyor:</string>
+    <string name="reading_step_waiting_prefix">Bekliyor:</string>
+
+    <!-- Errors -->
+    <string name="error_title">Belge okunamadı</string>
+    <string name="error_scanner_unavailable">Belge tarayıcı açılamadı. Telefonunuzda Google Play Hizmetleri güncel değilse tarayıcı çalışmayabilir.</string>
+    <string name="error_ocr_empty">Fotoğrafta okunabilir bir yazı bulunamadı. Daha aydınlık bir yerde tekrar deneyin.</string>
+    <string name="error_generic">İşlem sırasında bir sorun oluştu. Lütfen tekrar deneyin.</string>
+
+    <!-- TTS Setup Screen -->
+    <string name="tts_setup_title">Türkçe ses gerekli</string>
+    <string name="tts_setup_body">Yazıların Türkçe sesli okunabilmesi için telefonunuzda Türkçe ses paketinin yüklü olması gerekir. Aşağıdaki düğmeyle telefonun ses ayarlarını açıp Türkçe sesi indirebilirsiniz.</string>
+    <string name="tts_setup_open_settings">Türkçe ses ayarlarını aç</string>
+    <string name="tts_setup_recheck">Tekrar kontrol et</string>
+    <string name="tts_setup_continue_silent">Ses olmadan devam et</string>
+    <string name="cd_tts_setup_open_settings">Telefonun Türkçe konuşma sesi indirme ayarlarını aç</string>
+    <string name="cd_tts_setup_recheck">Türkçe sesin yüklenip yüklenmediğini yeniden kontrol et</string>
+    <string name="cd_tts_setup_continue_silent">Sesli okuma olmadan özet ekranına geç</string>
+
+    <!-- Audio Bar -->
+    <string name="audio_status_speaking">Sesli okunuyor</string>
+    <string name="audio_status_paused">Duraklatıldı</string>
+    <string name="audio_status_idle">Ses hazır</string>
+    <string name="audio_status_unavailable">Türkçe ses yok</string>
+    <string name="audio_pause">Duraklat</string>
+    <string name="audio_resume">Devam</string>
+    <string name="audio_replay">Tekrar</string>
+    <string name="audio_slow">Yavaş</string>
+    <string name="audio_normal">Normal</string>
+    <string name="cd_audio_pause">Sesli okumayı duraklat</string>
+    <string name="cd_audio_resume">Sesli okumaya devam et</string>
+    <string name="cd_audio_replay">Özeti baştan sesli oku</string>
+    <string name="cd_audio_speed_slow">Okuma hızını yavaşlat</string>
+    <string name="cd_audio_speed_normal">Okuma hızını normale döndür</string>
+
+    <!-- Summary Screen Cards & Actions -->
+    <string name="summary_sender_line">Kimden: %1$s</string>
+    <string name="summary_sender_with_case">Kimden: %1$s · Dosya %2$s</string>
+    <string name="summary_sender_unknown">Belirsiz</string>
+    <string name="summary_sender_suspicious_missing">Belirsiz · icra dairesi ve dosya numarası yok</string>
+    <string name="summary_card_what_is_this">BU NE?</string>
+    <string name="summary_card_what_is_requested">NE İSTENİYOR?</string>
+    <string name="summary_card_deadline">SÜRE</string>
+    <string name="summary_card_document_date">BELGEDE YAZAN TARİH</string>
+    <string name="summary_card_amount">TUTAR</string>
+    <string name="summary_card_who_to_ask">KİME SORABİLİRİM?</string>
+    <string name="summary_quote_format">Yazıda: “%1$s”</string>
+    <string name="summary_deadline_service_note">Belge elinize geçtikten sonraki günden sayılmaya başlar.</string>
+    <string name="summary_amount_not_found">Belgede tutar belirtilmemiş.</string>
+    <string name="action_set_reminder">Hatırlatıcı kur</string>
+    <string name="action_read_full_text">Tamamını oku</string>
+    <string name="action_send_family">Aileme gönder</string>
+    <string name="cd_action_set_reminder">Bu belgedeki süre için hatırlatıcı kur</string>
+    <string name="cd_action_read_full_text">Belgeden okunan metnin tamamını göster</string>
+    <string name="cd_action_send_family">Belge özetini ailenizle paylaşın</string>
+    <string name="stage4_coming_soon_note">Bu ekran Aşama 4’te etkinleştirilecektir.</string>
+
+    <!-- Document Type Badges -->
+    <string name="doc_type_icra">İCRA ÖDEME EMRİ</string>
+    <string name="doc_type_kambiyo">KAMBİYO ÖDEME EMRİ</string>
+    <string name="doc_type_amme">AMME ÖDEME EMRİ</string>
+    <string name="doc_type_trafik">TRAFİK CEZASI</string>
+    <string name="doc_type_fatura">FATURA</string>
+    <string name="doc_type_dava">DAVA DİLEKÇESİ</string>
+    <string name="doc_type_mahkeme_diger">MAHKEME YAZISI</string>
+    <string name="doc_type_ilac">İLAÇ TALİMATI</string>
+    <string name="doc_type_bilinmeyen">RESMİ YAZI / BELGE</string>
+    <string name="doc_type_suspicious_payment">ÖDEME TALEBİ</string>
+
+    <!-- Spoken Document Type Names (natural casing for TTS) -->
+    <string name="doc_type_spoken_icra">İcra ödeme emri</string>
+    <string name="doc_type_spoken_kambiyo">Kambiyo senedine dayalı ödeme emri</string>
+    <string name="doc_type_spoken_amme">Vergi, SGK veya belediye ödeme emri</string>
+    <string name="doc_type_spoken_trafik">Trafik idari para cezası</string>
+    <string name="doc_type_spoken_fatura">Fatura</string>
+    <string name="doc_type_spoken_dava">Dava dilekçesi</string>
+    <string name="doc_type_spoken_mahkeme_diger">Mahkeme yazısı</string>
+    <string name="doc_type_spoken_ilac">İlaç kullanma talimatı</string>
+    <string name="doc_type_spoken_bilinmeyen">Tanımlanamayan belge</string>
+    <string name="doc_type_spoken_suspicious">Şüpheli ödeme talebi</string>
+
+    <!-- What Is This? (BU NE?) -->
+    <string name="what_is_icra">Bir alacaklı, sizden para almak için icra takibi başlatmış.</string>
+    <string name="what_is_kambiyo">Çek, bono veya poliçe gibi bir kambiyo senedine dayalı icra takibi başlatılmış.</string>
+    <string name="what_is_amme">Vergi dairesi, SGK veya belediye tarafından kamu borcu için ödeme emri gönderilmiş.</string>
+    <string name="what_is_trafik">Araçla ilgili trafik idari para cezası tutanağı düzenlenmiş.</string>
+    <string name="what_is_fatura">Bir hizmet veya tüketim bedeli için düzenlenmiş fatura.</string>
+    <string name="what_is_dava">Size karşı açılmış bir davanın dilekçesi tebliğ edilmiş.</string>
+    <string name="what_is_mahkeme_diger">Bir mahkemeden gönderilmiş duruşma davetiyesi, karar veya bilgilendirme yazısı.</string>
+    <string name="what_is_ilac">Bir ilacın içerik ve kullanım bilgilerini anlatan kullanma talimatı.</string>
+    <string name="what_is_bilinmeyen">Bu yazının türü kesin olarak belirlenemedi. Belgedeki önemli bilgiler aşağıda özetlenmiştir.</string>
+
+    <!-- What Is Requested? (NE İSTENİYOR?) -->
+    <string name="requested_icra">Borcu 7 gün içinde icra dairesinin hesabına ödemeniz ya da borca itirazınız varsa 7 gün içinde icra dairesine dilekçe ile veya sözlü olarak bildirmeniz isteniyor.</string>
+    <string name="requested_kambiyo">İmza veya senetle ilgili itirazınız varsa 5 gün içinde icra mahkemesine başvurmanız; aksi halde borcun icra dairesine ödenmesi isteniyor.</string>
+    <string name="requested_amme">Borcu 15 gün içinde ödemeniz veya mal bildiriminde bulunmanız; itirazınız varsa 15 gün içinde belgede yazan mercie başvurmanız isteniyor.</string>
+    <string name="requested_trafik">Cezanın 1 ay içinde ödenmesi halinde yüzde 25 indirim uygulanıyor. Ödeme yapmak itiraz hakkını kaldırmaz; itiraz için süre 15 gün olup mercii sulh ceza hakimliğidir.</string>
+    <string name="requested_fatura">Faturadaki tutarın son ödeme tarihine kadar ödenmesi isteniyor.</string>
+    <string name="requested_dava">Dava dilekçesine karşı cevap dilekçenizi 2 hafta içinde ilgili mahkemeye sunabilirsiniz.</string>
+    <string name="requested_mahkeme_diger">Yazıda mahkeme işlemi veya duruşma bilgisi yer alıyor. Ayrıntılar için belgenin tamamını okuyabilir ya da e-Devlet’ten kontrol edebilirsiniz.</string>
+    <string name="requested_ilac">Belgede ilacın kullanım ve saklama bilgileri yer alıyor. Doz ve kullanım şekli için doktorunuza veya eczacınıza danışın.</string>
+    <string name="requested_bilinmeyen">Belgeden kesin bir talep çıkarılamadı. Belgenin tamamını okuyabilir ve gönderen kuruma resmi numarasından sorabilirsiniz.</string>
+
+    <!-- Deadlines -->
+    <string name="deadline_days_format">%1$d gün</string>
+    <string name="deadline_weeks_format">%1$d hafta</string>
+    <string name="deadline_months_format">%1$d ay</string>
+    <string name="deadline_traffic_combined">İtiraz: 15 gün · İndirimli ödeme: 1 ay (%25 indirim)</string>
+    <string name="deadline_legal_ref_format">Dayanak: %1$s</string>
+    <string name="deadline_invoice_due_format">Son ödeme tarihi: %1$s</string>
+    <string name="deadline_document_date_note">Bu mahkeme yazısı için otomatik kanuni süre hesaplanmaz; kesin bilgiyi mahkemeden veya e-Devlet’ten kontrol edin.</string>
+
+    <!-- Fraud Warning -->
+    <string name="fraud_alert_title">Dikkat: Bu yazı sahte olabilir</string>
+    <string name="fraud_alert_footer">Ödemeden önce e-Devlet’ten kontrol edin ya da 160’ı arayın. Yazıdaki numarayı aramayın.</string>
+    <string name="fraud_reason_personal_iban">Para kişisel bir hesaba isteniyor. Gerçek ödeme emrinde para yalnızca icra dairesinin hesabına yatırılır.</string>
+    <string name="fraud_reason_urgency">“%1$s” denmiş. Ödeme emrinde kanundaki süre %2$d gündür.</string>
+    <string name="fraud_reason_missing_office_case">Hangi icra dairesi olduğu ya da dosya numarası yazmıyor.</string>
+    <string name="fraud_reason_threat">“%1$s” diye korkutucu bir ifade kullanılmış.</string>
+    <string name="fraud_reason_non_gov_url">Resmi .gov.tr adresi dışında bir bağlantı yer alıyor: %1$s</string>
+    <string name="fraud_reason_mobile_phone">Cep telefonu numarasıyla bilgi için arama isteniyor: %1$s</string>
+
+    <!-- Help Contacts (Decision 3b verbatim) -->
+    <string name="help_contact_legal_aid_edevlet">Ücretsiz avukat için baronuzun Adli Yardım Bürosu. Dosyanızı e-Devlet’te görebilirsiniz; yardım hattı 160.</string>
+    <string name="help_contact_traffic">Cezanızı e-Devlet’ten kontrol edebilirsiniz; yardım hattı 160. Ücretsiz hukuki yardım için baronuzun Adli Yardım Bürosu.</string>
+    <string name="help_contact_tax">Vergi İletişim Merkezi: 189.</string>
+    <string name="help_contact_sgk">ALO 170.</string>
+    <string name="help_contact_municipality">Belgede yazan belediye birimini, belediyenin resmi internet sitesindeki numaradan arayın.</string>
+    <string name="help_contact_invoice">Faturayla ilgili sorular: şirketin çağrı merkezi. Elektrik arızası: 186.</string>
+    <string name="help_contact_medicine">Kullanım için doktorunuza veya eczacınıza sorun.</string>
+    <string name="help_contact_unknown">Gönderen kurumu, yazıdaki numaradan değil, kurumun resmi internet sitesinde yazan numaradan arayın. Emin değilseniz e-Devlet: 160.</string>
+    <string name="help_contact_fraud">e-Devlet: 160. Para gönderdiyseniz hemen bankanızı ve 155 Polis İmdat’ı arayın.</string>
+
+    <!-- Spoken Summary Connectors -->
+    <string name="speech_part_sender">Kimden: %1$s.</string>
+    <string name="speech_part_case">Dosya numarası: %1$s.</string>
+    <string name="speech_part_deadline">Süre: %1$s.</string>
+    <string name="speech_part_amount">Tutar: %1$s.</string>
 </resources>

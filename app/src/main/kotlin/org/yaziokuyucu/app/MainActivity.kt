@@ -1,47 +1,35 @@
 package org.yaziokuyucu.app
 
+import android.app.Activity
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import org.yaziokuyucu.app.ui.theme.AccentYellow
-import org.yaziokuyucu.app.ui.theme.CardBorderBeige
-import org.yaziokuyucu.app.ui.theme.CardWhite
-import org.yaziokuyucu.app.ui.theme.InkText
-import org.yaziokuyucu.app.ui.theme.MutedInk
-import org.yaziokuyucu.app.ui.theme.PaperBackground
+import kotlinx.coroutines.launch
+import org.yaziokuyucu.app.capture.DocumentCaptureResult
+import org.yaziokuyucu.app.speech.TtsAvailability
+import org.yaziokuyucu.app.ui.screens.HelpScreen
+import org.yaziokuyucu.app.ui.screens.HomeScreen
+import org.yaziokuyucu.app.ui.screens.ReadingScreen
+import org.yaziokuyucu.app.ui.screens.SummaryScreen
+import org.yaziokuyucu.app.ui.screens.TtsSetupScreen
 import org.yaziokuyucu.app.ui.theme.YaziOkuyucuTheme
 
 class MainActivity : ComponentActivity() {
@@ -49,7 +37,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             YaziOkuyucuTheme {
-                YaziOkuyucuNavHost()
+                YaziOkuyucuAppRoot(activity = this)
             }
         }
     }
@@ -57,112 +45,174 @@ class MainActivity : ComponentActivity() {
 
 private object Routes {
     const val HOME = "home"
+    const val HELP = "help"
+    const val READING = "reading"
+    const val SUMMARY = "summary"
+    const val TTS_SETUP = "tts_setup"
 }
 
 @Composable
-private fun YaziOkuyucuNavHost() {
+private fun YaziOkuyucuAppRoot(
+    activity: Activity,
+    vm: MainViewModel = viewModel(),
+) {
     val navController = rememberNavController()
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+
+    val sessionState by vm.sessionState.collectAsStateWithLifecycle()
+    val ttsState by vm.ttsController.state.collectAsStateWithLifecycle()
+    val silentModeAccepted by vm.silentModeAccepted.collectAsStateWithLifecycle()
+
+    var lastAutoSpokenSessionId by remember { mutableLongStateOf(-1L) }
+
+    val scannerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartIntentSenderForResult(),
+    ) { activityResult ->
+        when (
+            val parsed = vm.documentCapture.parseActivityResult(
+                resultCode = activityResult.resultCode,
+                data = activityResult.data,
+            )
+        ) {
+            is DocumentCaptureResult.Success -> {
+                navController.navigate(Routes.READING) {
+                    launchSingleTop = true
+                }
+                vm.onDocumentCaptured(parsed.imageUri)
+            }
+            DocumentCaptureResult.Cancelled -> {
+                vm.returnHomeAndClearSession()
+            }
+            is DocumentCaptureResult.Error -> {
+                vm.onScannerError(R.string.error_scanner_unavailable)
+            }
+        }
+    }
+
+    fun launchDocumentScanner() {
+        vm.prepareForNewScan()
+        scope.launch {
+            vm.documentCapture.createCaptureIntentSender(activity)
+                .onSuccess { sender ->
+                    scannerLauncher.launch(IntentSenderRequest.Builder(sender).build())
+                }
+                .onFailure {
+                    vm.onScannerError(R.string.error_scanner_unavailable)
+                }
+        }
+    }
+
+    // Drive screen transitions cleanly from sessionState
+    LaunchedEffect(sessionState, ttsState.availability, silentModeAccepted) {
+        when (sessionState) {
+            is DocumentSessionState.Ready -> {
+                val target = if (
+                    ttsState.availability == TtsAvailability.MISSING_TURKISH_VOICE &&
+                    !silentModeAccepted
+                ) {
+                    Routes.TTS_SETUP
+                } else {
+                    Routes.SUMMARY
+                }
+                if (navController.currentDestination?.route != target) {
+                    navController.navigate(target) {
+                        popUpTo(Routes.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
+                }
+            }
+            is DocumentSessionState.Error -> {
+                if (navController.currentDestination?.route == Routes.READING) {
+                    navController.popBackStack(Routes.HOME, inclusive = false)
+                }
+            }
+            else -> Unit
+        }
+    }
+
+    val stage4Note = stringResource(R.string.stage4_coming_soon_note)
+
     NavHost(
         navController = navController,
         startDestination = Routes.HOME,
     ) {
         composable(Routes.HOME) {
-            HomePlaceholderScreen(
-                onReadClick = { /* Wired to DocumentCapture in Stage 3 */ },
-                onHelpClick = { /* Wired to Help sheet/screen in Stage 3 */ },
+            val errorMsg = (sessionState as? DocumentSessionState.Error)?.let {
+                stringResource(it.messageResId)
+            }
+            HomeScreen(
+                errorMessage = errorMsg,
+                onReadClick = { launchDocumentScanner() },
+                onHelpClick = { navController.navigate(Routes.HELP) },
             )
         }
-    }
-}
 
-@Composable
-private fun HomePlaceholderScreen(
-    onReadClick: () -> Unit,
-    onHelpClick: () -> Unit,
-) {
-    val readCd = stringResource(R.string.cd_action_read)
-    val helpCd = stringResource(R.string.cd_action_help)
-
-    Scaffold(
-        containerColor = PaperBackground,
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 20.dp, vertical = 16.dp)
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineLarge,
-                )
-                OutlinedButton(
-                    onClick = onHelpClick,
-                    modifier = Modifier
-                        .defaultMinSize(minWidth = 56.dp, minHeight = 56.dp)
-                        .semantics { contentDescription = helpCd },
-                    shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, CardBorderBeige),
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_help),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                color = CardWhite,
-                border = BorderStroke(1.dp, CardBorderBeige),
-            ) {
-                Text(
-                    text = stringResource(R.string.home_subtitle),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.padding(20.dp),
-                )
-            }
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Button(
-                onClick = onReadClick,
-                modifier = Modifier
-                    .size(96.dp)
-                    .semantics { contentDescription = readCd },
-                shape = CircleShape,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = AccentYellow,
-                    contentColor = InkText,
-                ),
-                border = BorderStroke(3.dp, InkText),
-            ) {
-                Text(
-                    text = stringResource(R.string.action_read),
-                    style = MaterialTheme.typography.titleLarge,
-                    textAlign = TextAlign.Center,
-                )
-            }
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Text(
-                text = stringResource(R.string.privacy_offline_note),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MutedInk,
-                textAlign = TextAlign.Center,
+        composable(Routes.HELP) {
+            HelpScreen(
+                onBackClick = { navController.popBackStack() },
             )
+        }
+
+        composable(Routes.READING) {
+            val step = (sessionState as? DocumentSessionState.Processing)?.step
+                ?: ProcessingStep.COPYING_IMAGE
+            ReadingScreen(currentStep = step)
+        }
+
+        composable(Routes.TTS_SETUP) {
+            TtsSetupScreen(
+                onOpenSettingsClick = {
+                    val intent = vm.ttsController.buildInstallTurkishVoiceIntent()
+                    runCatching { context.startActivity(intent) }
+                },
+                onRecheckClick = {
+                    vm.ttsController.recheckAvailability()
+                },
+                onContinueSilentClick = {
+                    vm.acceptSilentMode()
+                    navController.navigate(Routes.SUMMARY) {
+                        popUpTo(Routes.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
+
+        composable(Routes.SUMMARY) {
+            val ready = sessionState as? DocumentSessionState.Ready
+            if (ready != null) {
+                LaunchedEffect(ready.sessionId, ttsState.availability) {
+                    if (
+                        ttsState.availability == TtsAvailability.READY &&
+                        lastAutoSpokenSessionId != ready.sessionId
+                    ) {
+                        lastAutoSpokenSessionId = ready.sessionId
+                        vm.ttsController.speak(ready.formatted.spokenScript)
+                    }
+                }
+
+                SummaryScreen(
+                    summary = ready.formatted,
+                    ttsState = ttsState,
+                    onNewDocumentClick = {
+                        vm.returnHomeAndClearSession()
+                        navController.popBackStack(Routes.HOME, inclusive = false)
+                    },
+                    onSetReminderClick = {
+                        Toast.makeText(context, stage4Note, Toast.LENGTH_SHORT).show()
+                    },
+                    onReadFullTextClick = {
+                        Toast.makeText(context, stage4Note, Toast.LENGTH_SHORT).show()
+                    },
+                    onSendFamilyClick = {
+                        Toast.makeText(context, stage4Note, Toast.LENGTH_SHORT).show()
+                    },
+                    onPauseOrResume = { vm.ttsController.pauseOrResume() },
+                    onReplay = { vm.ttsController.replay() },
+                    onToggleSpeed = { vm.ttsController.toggleSpeed() },
+                )
+            }
         }
     }
 }
