@@ -23,15 +23,21 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.datetime.LocalDate
 import org.yaziokuyucu.app.R
+import org.yaziokuyucu.app.reminder.ReminderDateFormatter
+import org.yaziokuyucu.app.reminder.StoredReminder
+import org.yaziokuyucu.app.summary.AndroidStringLookup
 import org.yaziokuyucu.app.ui.theme.AccentYellow
 import org.yaziokuyucu.app.ui.theme.CardBorderBeige
 import org.yaziokuyucu.app.ui.theme.CardWhite
@@ -44,9 +50,13 @@ import org.yaziokuyucu.app.ui.theme.WarningSurface
 @Composable
 fun HomeScreen(
     errorMessage: String?,
+    reminders: List<StoredReminder> = emptyList(),
     onReadClick: () -> Unit,
     onHelpClick: () -> Unit,
+    onCancelReminder: (Int) -> Unit = {},
 ) {
+    val context = LocalContext.current
+    val strings = remember(context) { AndroidStringLookup(context.resources) }
     val readCd = stringResource(R.string.cd_action_read)
     val helpCd = stringResource(R.string.cd_action_help)
 
@@ -168,6 +178,29 @@ fun HomeScreen(
                 )
             }
 
+            // Decision 4c: compact "Hatırlatıcılarım" list on Home screen with >= 56 dp "İptal et" button.
+            if (reminders.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(24.dp))
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.home_reminders_title),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MutedInk,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    reminders.forEach { reminder ->
+                        HomeReminderRow(
+                            reminder = reminder,
+                            strings = strings,
+                            onCancelClick = { onCancelReminder(reminder.id) },
+                        )
+                    }
+                }
+            }
+
             Spacer(modifier = Modifier.height(28.dp))
 
             Text(
@@ -176,6 +209,70 @@ fun HomeScreen(
                 color = MutedInk,
                 textAlign = TextAlign.Center,
             )
+        }
+    }
+}
+
+@Composable
+private fun HomeReminderRow(
+    reminder: StoredReminder,
+    strings: AndroidStringLookup,
+    onCancelClick: () -> Unit,
+) {
+    val typeLabel = ReminderDateFormatter.documentTypeLabel(reminder.documentType, strings)
+    val dueFormatted = runCatching { LocalDate.parse(reminder.effectiveDueDateIso) }
+        .map { ReminderDateFormatter.formatShortDate(it, strings) }
+        .getOrDefault(reminder.effectiveDueDateIso)
+    val alarmFormatted = ReminderDateFormatter.formatReminderDateTime(
+        ReminderDateFormatter.fromEpochMillis(reminder.triggerEpochMillis),
+        strings,
+    )
+    val cancelCd = stringResource(R.string.cd_action_cancel_reminder, typeLabel)
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = CardWhite,
+        border = BorderStroke(1.dp, CardBorderBeige),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = typeLabel,
+                style = MaterialTheme.typography.titleLarge,
+                color = InkText,
+            )
+            Text(
+                text = stringResource(R.string.home_reminder_due_line, dueFormatted),
+                style = MaterialTheme.typography.bodyMedium,
+                color = InkText,
+            )
+            Text(
+                text = stringResource(R.string.home_reminder_alarm_line, alarmFormatted),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MutedInk,
+            )
+            OutlinedButton(
+                onClick = onCancelClick,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minWidth = 56.dp, minHeight = 56.dp)
+                    .semantics { contentDescription = cancelCd },
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = WarningSurface,
+                    contentColor = WarningOrange,
+                ),
+                border = BorderStroke(1.dp, WarningOrange),
+            ) {
+                Text(
+                    text = stringResource(R.string.action_cancel_reminder),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = WarningOrange,
+                )
+            }
         }
     }
 }

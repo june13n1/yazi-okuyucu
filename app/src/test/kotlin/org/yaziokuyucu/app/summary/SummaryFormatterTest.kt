@@ -186,4 +186,32 @@ class SummaryFormatterTest {
         )
         assertFalse(formatted.whoToAsk.contains("153"))
     }
+
+    @Test
+    fun formatsSharePreviewAndReminderNotificationFromStringsXml() {
+        val ocr = """
+            T.C. ANKARA 4. İCRA DAİRESİ
+            Dosya No: 2026/18342 Esas
+            Örnek No: 7
+            İLAMSIZ TAKİPLERDE ÖDEME EMRİ
+            Toplam Borç Tutarı: 18.450,00 TL
+            7 gün içinde ödemeniz gerekir.
+        """.trimIndent()
+
+        val summary = simplifier.simplify(ocr)
+        val shareMessage = formatter.formatShareMessage(summary)
+        assertTrue(shareMessage.contains("İcra ödeme emri"))
+        assertTrue(shareMessage.contains("18.450,00 TL"))
+        assertTrue(shareMessage.contains("7 gün"))
+        assertTrue(shareMessage.endsWith("Bir bakabilir misin?"))
+
+        val notifBody = org.yaziokuyucu.app.reminder.ReminderDateFormatter.formatNotificationBody(
+            documentType = org.yaziokuyucu.core.classify.DocumentType.ICRA_ODEME_EMRI,
+            deadlineKind = org.yaziokuyucu.core.rules.DeadlineKind.PAYMENT_OR_OBJECTION,
+            effectiveDueDate = kotlinx.datetime.LocalDate(2026, 12, 17),
+            strings = XmlStringsLookup(),
+        )
+        assertTrue(notifBody, notifBody.contains("İcra ödeme emri"))
+        assertTrue(notifBody, notifBody.contains("17 Aralık"))
+    }
 }

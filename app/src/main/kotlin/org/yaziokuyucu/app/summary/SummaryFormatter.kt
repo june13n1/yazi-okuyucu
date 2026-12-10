@@ -123,6 +123,25 @@ class SummaryFormatter(
         )
     }
 
+    fun formatShareMessage(summary: DocumentSummary): String {
+        val formatted = format(summary)
+        val lines = mutableListOf<String>()
+        if (formatted.isSuspicious) {
+            lines.add(strings.getString(R.string.fraud_alert_title))
+        } else {
+            lines.add(strings.getString(spokenTypeRes(summary.documentType)))
+        }
+        lines.add(formatted.senderLine)
+        formatted.amountDisplay?.let { amount ->
+            lines.add(strings.getString(R.string.share_message_amount_line, amount))
+        }
+        formatted.deadlineValue?.let { deadline ->
+            lines.add(strings.getString(R.string.share_message_deadline_line, deadline))
+        }
+        lines.add(strings.getString(R.string.share_message_closing))
+        return lines.joinToString("\n")
+    }
+
     private fun buildSenderLine(summary: DocumentSummary, isSuspicious: Boolean): String {
         val sender = summary.sender?.value
         val caseNo = summary.caseNumber?.value

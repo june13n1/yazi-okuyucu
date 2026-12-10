@@ -170,4 +170,93 @@
     <string name="speech_part_case">Dosya numarası: %1$s.</string>
     <string name="speech_part_deadline">Süre: %1$s.</string>
     <string name="speech_part_amount">Tutar: %1$s.</string>
+
+    <!-- Home Reminders List (Decision 4c) -->
+    <string name="home_reminders_title">HATIRLATICILARIM</string>
+    <string name="home_reminder_due_line">Son gün (büyük olasılıkla): %1$s</string>
+    <string name="home_reminder_alarm_line">Hatırlatma: %1$s</string>
+    <string name="action_cancel_reminder">İptal et</string>
+    <string name="cd_action_cancel_reminder">%1$s hatırlatıcısını iptal et</string>
+
+    <!-- Full Text Screen -->
+    <string name="action_back_summary">Özet</string>
+    <string name="cd_action_back_summary">Özet ekranına dön</string>
+    <string name="full_text_title">Belgenin tamamı</string>
+    <string name="full_text_highlight_note">Sarı yerler, özette kullanılan bilgiler.</string>
+    <string name="action_increase_font">A+</string>
+    <string name="cd_action_increase_font">Yazı boyutunu büyüt</string>
+
+    <!-- Reminder Screen (Decisions 4a, 4b, 4c) -->
+    <string name="reminder_title">Hatırlatıcı</string>
+    <string name="reminder_question_received">Bu yazı elinize ne zaman geçti?</string>
+    <string name="reminder_option_today">Bugün · %1$s</string>
+    <string name="reminder_option_yesterday">Dün · %1$s</string>
+    <string name="reminder_option_other_day">Başka bir gün</string>
+    <string name="reminder_option_other_day_selected">Seçilen gün · %1$s</string>
+    <string name="reminder_door_notice_info">Postacı sizi bulamayıp kapıya kâğıt yapıştırdıysa, kâğıdın yapıştırıldığı gün sayılır.</string>
+    <string name="reminder_traffic_heading">Hangi süreler için hatırlatıcı kurulsun?</string>
+    <string name="reminder_traffic_objection">İtiraz süresi: 15 gün</string>
+    <string name="reminder_traffic_discount">İndirimli ödeme süresi: 1 ay (%25 indirim)</string>
+    <string name="reminder_result_will_remind_label">Size şu gün hatırlatacağım:</string>
+    <string name="reminder_result_due_explain">Belgedeki süre büyük olasılıkla %1$s günü bitiyor. Kesin tarihi ilgili kuruma sorun.</string>
+    <string name="reminder_urgent_notice">Süre çok yaklaştı. Belgedeki süre büyük olasılıkla %1$s günü bitiyor.</string>
+    <string name="reminder_expired_notice">Belgedeki süre büyük olasılıkla geçmiş. Vakit kaybetmeden ilgili kuruma ya da baronun Adli Yardım Bürosuna danışın.</string>
+    <string name="reminder_invoice_due_header">Faturadaki son ödeme tarihi: %1$s</string>
+    <string name="action_save_reminder">Hatırlatıcıyı kaydet</string>
+    <string name="cd_action_save_reminder">Seçilen tarihler için hatırlatıcıyı kaydet</string>
+    <string name="reminder_saved_feedback">Hatırlatıcı kaydedildi.</string>
+    <string name="reminder_select_at_least_one">Lütfen en az bir süre seçeneği işaretleyin.</string>
+    <string name="reminder_notification_denied_title">Bildirim izni kapalı</string>
+    <string name="reminder_notification_denied_body">Hatırlatma zamanı geldiğinde ekranda bildirim gösterebilmek için bildirim izni gerekir. İsterseniz uygulama ayarlarından açabilirsiniz.</string>
+    <string name="action_open_notification_settings">Bildirim ayarlarını aç</string>
+    <string name="cd_action_open_notification_settings">Uygulama bildirim ayarlarını aç</string>
+    <string name="date_picker_confirm">Seç</string>
+    <string name="date_picker_cancel">Vazgeç</string>
+
+    <!-- Reminder Notifications -->
+    <string name="notification_channel_name">Belge Süre Hatırlatıcıları</string>
+    <string name="notification_channel_description">Resmi yazılardaki yaklaşan süreler için hatırlatma bildirimleri</string>
+    <string name="notification_title">Yazı Okuyucu Hatırlatma</string>
+    <string name="notification_body_format">Hatırlatma: %1$s. Belgedeki süre büyük olasılıkla %2$s tarihinde bitiyor.</string>
+    <string name="notification_body_traffic_objection">Hatırlatma: Trafik cezası itiraz süresi. Belgedeki süre büyük olasılıkla %1$s tarihinde bitiyor.</string>
+    <string name="notification_body_traffic_discount">Hatırlatma: Trafik cezası indirimli ödeme süresi. Belgedeki süre büyük olasılıkla %1$s tarihinde bitiyor.</string>
+
+    <!-- Share Screen (Decision 1) -->
+    <string name="share_title">Aileme gönder</string>
+    <string name="share_preview_label">Gidecek mesaj:</string>
+    <string name="share_include_photo">Belgenin fotoğrafını da ekle</string>
+    <string name="cd_share_include_photo">Paylaşıma belgenin konum bilgisi temizlenmiş fotoğrafını ekle</string>
+    <string name="share_photo_warning">Gönderdiğiniz fotoğraf, alıcının telefonunda kalır.</string>
+    <string name="action_send_share">Gönder</string>
+    <string name="cd_action_send_share">Özet mesajı paylaşmak için paylaşım menüsünü aç</string>
+    <string name="share_privacy_footer">Telefonun kendi paylaşım menüsü açılır; WhatsApp ya da SMS’i siz seçersiniz. Uygulama hiçbir şeyi kendi sunucusuna göndermez.</string>
+    <string name="share_chooser_title">Özeti paylaş</string>
+    <string name="share_message_amount_line">Tutar: %1$s</string>
+    <string name="share_message_deadline_line">Süre: %1$s</string>
+    <string name="share_message_closing">Bir bakabilir misin?</string>
+    <string name="share_photo_error">Fotoğraf hazırlanırken bir sorun oluştu. Yalnızca metin olarak paylaşabilirsiniz.</string>
+
+    <!-- Turkish Month Names & Weekdays for readable dates -->
+    <string name="month_1">Ocak</string>
+    <string name="month_2">Şubat</string>
+    <string name="month_3">Mart</string>
+    <string name="month_4">Nisan</string>
+    <string name="month_5">Mayıs</string>
+    <string name="month_6">Haziran</string>
+    <string name="month_7">Temmuz</string>
+    <string name="month_8">Ağustos</string>
+    <string name="month_9">Eylül</string>
+    <string name="month_10">Ekim</string>
+    <string name="month_11">Kasım</string>
+    <string name="month_12">Aralık</string>
+    <string name="weekday_1">Pazartesi</string>
+    <string name="weekday_2">Salı</string>
+    <string name="weekday_3">Çarşamba</string>
+    <string name="weekday_4">Perşembe</string>
+    <string name="weekday_5">Cuma</string>
+    <string name="weekday_6">Cumartesi</string>
+    <string name="weekday_7">Pazar</string>
+    <string name="date_short_format">%1$d %2$s</string>
+    <string name="date_full_with_weekday_format">%1$d %2$s %3$s</string>
+    <string name="datetime_reminder_format">%1$d %2$s %3$s, %4$02d.%5$02d</string>
 </resources>
